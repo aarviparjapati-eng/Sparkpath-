@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SparkPath — Aapka Career Roadmap Guide</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(79, 70, 229, 0.12);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1a2642;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #273552;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-soft: #1e293b;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* ---------- AUTH / LOGIN SCREEN ---------- */
+    .auth-screen {
+      position: fixed; inset: 0; z-index: 200;
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; overflow-y: auto;
+    }
+    .auth-screen.hidden { display: none; }
+    .auth-card {
+      background: var(--surface); color: var(--text);
+      border-radius: 24px; padding: 28px 24px;
+      width: 100%; max-width: 400px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.3);
+      animation: fadeSlide 0.3s ease;
+    }
+    .auth-brand { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
+    .auth-brand .brand-icon { width: 52px; height: 52px; border-radius: 16px; margin-bottom: 10px; }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 4px; margin-bottom: 18px;
+    }
+    .auth-tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.88rem; font-weight: 700; padding: 9px;
+      border-radius: 9px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .auth-tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .auth-error {
+      display: none; background: var(--danger-soft); color: var(--danger);
+      font-size: 0.82rem; font-weight: 600; padding: 10px 12px;
+      border-radius: 10px; margin-bottom: 14px;
+    }
+    .auth-error.show { display: block; }
+    .auth-hint {
+      margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+      background: var(--primary-soft); color: var(--muted);
+      font-size: 0.78rem; text-align: center;
+    }
+    .app-shell.locked { display: none; }
+
+    /* ---------- HEADER ---------- */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .app-header { background: rgba(19, 28, 49, 0.88); }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28); flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .student-chip {
+      display: none; align-items: center; gap: 8px;
+      padding: 6px 12px 6px 6px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--text);
+      border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600;
+    }
+    .student-chip .avatar-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* ---------- DESKTOP TOP NAV ---------- */
+    .desktop-nav { display: none; max-width: 1120px; margin: 0 auto; padding: 0 16px 10px; gap: 6px; }
+    .d-nav-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.86rem; font-weight: 600; padding: 8px 14px;
+      border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.18s ease;
+    }
+    .d-nav-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .d-nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+
+    /* ---------- MAIN CONTAINER ---------- */
+    main { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
+    .mode { display: none; animation: fadeSlide 0.24s ease; }
+    .mode.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--shadow-sm); margin-bottom: 16px;
+    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .section-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+    .section-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* ---------- HERO CARD ---------- */
+    .hero-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #ffffff; border-radius: 22px; padding: 22px 20px;
+      margin-bottom: 18px; box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; right: -35px; top: -35px;
+      width: 150px; height: 150px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12); pointer-events: none;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.18); padding: 4px 11px;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin-bottom: 10px;
+    }
+    .hero-title { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .hero-desc { font-size: 0.9rem; opacity: 0.92; max-width: 560px; margin-bottom: 16px; }
+    .hero-progress-wrap { background: rgba(255, 255, 255, 0.15); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; }
+    .hero-progress-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 7px; }
+    .hero-bar { width: 100%; height: 9px; background: rgba(255, 255, 255, 0.28); border-radius: 999px; overflow: hidden; }
+    .hero-bar-fill { height: 100%; background: #ffffff; border-radius: 999px; transition: width 0.35s ease; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ffffff; color: #3730a3; border: none; border-radius: 12px;
+      padding: 11px 18px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18); transition: transform 0.15s ease;
+    }
+    .hero-cta:active { transform: scale(0.96); }
+
+    /* ---------- 3-STEP STRIP ---------- */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .step-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 0.78rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 5px;
+    }
+    .step-label { font-size: 0.76rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+
+    /* ---------- 8 CAREER STAGES GRID ---------- */
+    .stages-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stage-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow-sm);
+    }
+    .stage-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .stage-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .stage-name { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+    .stage-hint { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
+
+    /* ---------- ROADMAPS & UG EXPLORER ---------- */
+    .pill-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .pill-bar::-webkit-scrollbar { display: none; }
+    .stage-pill {
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); padding: 8px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease;
+    }
+    .stage-pill.active {
+      background: var(--primary); border-color: var(--primary); color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .ug-selector-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+    }
+    .ug-selector-label {
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--primary); margin-bottom: 8px; display: block;
+    }
+    .sem-pill {
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 7px 13px; border-radius: 10px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease;
+    }
+    .sem-pill.active {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+
+    .course-detail-grid {
+      display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px;
+    }
+    .info-mini-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px;
+    }
+    .info-mini-title {
+      font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
+      color: var(--muted); letter-spacing: 0.04em; margin-bottom: 6px;
+    }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .skill-chip {
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid rgba(79,70,229,0.2);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+
+    /* ---------- UG -> PG -> PHD TIMELINE ---------- */
+    .ladder-wrap {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px;
+    }
+    .ladder-step {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-left: 4px solid var(--primary); border-radius: 12px; padding: 12px 14px;
+    }
+    .ladder-step.pg { border-left-color: #0ea5e9; }
+    .ladder-step.phd { border-left-color: #16a34a; }
+    .ladder-step-head { font-size: 0.88rem; font-weight: 800; margin-bottom: 3px; }
+    .ladder-step-body { font-size: 0.82rem; color: var(--muted); }
+    .ladder-where { font-size: 0.78rem; color: var(--text); font-weight: 600; margin-top: 4px; }
+
+    .progress-track { height: 11px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); border-radius: 999px; width: 0%; transition: width 0.3s ease; }
+
+    .timeline { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .milestone-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px; cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .milestone-row.done { border-color: rgba(22, 163, 74, 0.35); background: var(--success-soft); }
+    .milestone-row input[type="checkbox"] { width: 21px; height: 21px; margin-top: 2px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+    .milestone-content { flex: 1; min-width: 0; }
+    .milestone-title { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .milestone-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warn { background: var(--warning-soft); color: var(--warning); }
+
+    .salary-card {
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+      border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .salary-val { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+
+    /* ---------- STUDENT ID CARD ---------- */
+    .id-card {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1d4ed8 100%);
+      color: #ffffff; border-radius: 20px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-md);
+    }
+    .id-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .id-avatar {
+      width: 56px; height: 56px; border-radius: 16px; background: rgba(255, 255, 255, 0.18);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; flex-shrink: 0;
+    }
+    .id-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; font-size: 0.84rem; }
+    .id-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.72; }
+    .id-val { font-weight: 700; margin-top: 2px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+
+    /* ---------- MOCHI AI CHAT ---------- */
+    .chat-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; height: calc(100vh - 210px); min-height: 460px; max-height: 620px; }
+    .chat-header { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 11px; background: var(--surface-soft); }
+    .mochi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; position: relative; flex-shrink: 0;
+    }
+    .online-dot { width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2px solid var(--surface); position: absolute; right: 0; bottom: 0; }
+    .chat-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .bubble { max-width: 84%; padding: 10px 14px; border-radius: 16px; font-size: 0.9rem; line-height: 1.45; word-wrap: break-word; }
+    .bubble.bot { align-self: flex-start; background: var(--surface-soft); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; }
+    .bubble.user { align-self: flex-end; background: var(--primary); color: #ffffff; border-bottom-right-radius: 4px; }
+    .quick-chips { display: flex; gap: 7px; overflow-x: auto; padding: 10px 14px 4px; border-top: 1px solid var(--border); scrollbar-width: none; }
+    .quick-chips::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--primary-soft);
+      color: var(--primary); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .chat-input-bar { display: flex; gap: 8px; padding: 10px 14px 14px; background: var(--surface); }
+
+    .input {
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--surface-soft); color: var(--text);
+      font-size: 0.92rem; font-family: inherit;
+    }
+    .input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 12px; padding: 11px 18px;
+      background: var(--primary); color: #fff; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: background 0.18s ease, transform 0.14s ease; white-space: nowrap;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: scale(0.96); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+
+    /* ---------- TOGGLE SWITCH ---------- */
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .setting-row:last-child { border-bottom: none; }
+    .switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 999px; transition: 0.25s; }
+    .slider::before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background: #ffffff; border-radius: 50%; transition: 0.25s; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(22px); }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .b-nav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 0.64rem; font-weight: 700; padding: 6px 2px; border-radius: 10px; cursor: pointer;
+    }
+    .b-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+    /* ---------- TOAST & MODAL ---------- */
+    .toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; z-index: 250; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24); white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; z-index: 90;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; max-width: 390px; width: 100%;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 24px; }
+      .student-chip { display: inline-flex; }
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none; }
+      .stages-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .course-detail-grid { grid-template-columns: repeat(2, 1fr); }
+      .ladder-wrap { grid-template-columns: repeat(3, 1fr); }
+      .hero-card { padding: 28px 30px; }
+      .hero-title { font-size: 1.9rem; }
+      .step-label { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN / SIGN UP SCREEN -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+          </svg>
+        </div>
+        <div class="brand-title" style="font-size: 1.4rem;">SparkPath</div>
+        <div class="brand-sub">Apna Career Roadmap Access Karne Ke Liye Login Karein</div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-btn-login" type="button" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab-btn" id="tab-btn-signup" type="button" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div class="auth-error" id="auth-error"></div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input id="login-email" class="input" type="email" placeholder="example@src.ac.in" value="aarvee.parjapati@src.ac.in" required />
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password</label>
+          <input id="login-pass" class="input" type="password" placeholder="Apna password daalo" value="1234" required />
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 4px;">Login Karein →</button>
+      </form>
+
+      <form id="signup-form" style="display: none;" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="su-name">Poora Naam</label>
+          <input id="su-name" class="input" type="text" placeholder="e.g. Aarvee Parjapati" required />
+        </div>
+        <div class="form-group">
+          <label for="su-email">Email Address</label>
+          <input id="su-email" class="input" type="email" placeholder="aapka@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="su-stage">Current Stage</label>
+          <select id="su-stage" class="input">
+            <option value="10th">10th Standard</option>
+            <option value="12th">12th Standard</option>
+            <option value="ITI">ITI Trades</option>
+            <option value="Polytechnic">Polytechnic Diploma</option>
+            <option value="UG" selected>UG / Bachelor Courses</option>
+            <option value="PG">PG / Master Courses</option>
+            <option value="PhD">Ph.D. Research</option>
+            <option value="Govt">Govt Jobs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="su-pass">Password Banayein</label>
+          <input id="su-pass" class="input" type="password" placeholder="Kam se kam 4 characters" minlength="4" required />
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 4px;">Account Banayein →</button>
+      </form>
+
+      <div class="auth-hint">
+        Demo Login: <strong>aarvee.parjapati@src.ac.in</strong> | Pass: <strong>1234</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div class="app-shell locked" id="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand" onclick="switchMode('home')">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">SparkPath</div>
+            <div class="brand-sub">Aapka Career Roadmap Guide</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="student-chip">
+            <span class="avatar-dot" id="hdr-avatar">A</span>
+            <span id="hdr-name">Aarvee (UG / BCA)</span>
+          </div>
+          <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme" title="Dark / Light Mode">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" onclick="handleLogout()" aria-label="Logout" title="Logout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="desktop-nav">
+        <button class="d-nav-btn active" data-mode="home" onclick="switchMode('home')">Home</button>
+        <button class="d-nav-btn" data-mode="roadmaps" onclick="switchMode('roadmaps')">Roadmaps</button>
+        <button class="d-nav-btn" data-mode="student" onclick="switchMode('student')">Student Data</button>
+        <button class="d-nav-btn" data-mode="chat" onclick="switchMode('chat')">Mochi AI</button>
+        <button class="d-nav-btn" data-mode="account" onclick="switchMode('account')">Account</button>
+        <button class="d-nav-btn" data-mode="settings" onclick="switchMode('settings')">Settings</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- MODE 1: HOME DASHBOARD -->
+      <section id="mode-home" class="mode active">
+        <div class="hero-card">
+          <div class="hero-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Shri Ram College • BCA 5th Sem
+          </div>
+          <h1 class="hero-title" id="hero-greeting">Namaste Aarvee! 👋</h1>
+          <p class="hero-desc">Apna UG Department chuno (BCA, B.Tech, B.Sc, B.Com, BA, BBA), uske saare semesters, skills, aur PG se Ph.D. tak ka poora roadmap kahan se karein—ek hi jagah dekho.</p>
+
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-top">
+              <span>UG / BCA Sem 5 Progress</span>
+              <span id="hero-pct">75% Ready</span>
+            </div>
+            <div class="hero-bar">
+              <div class="hero-bar-fill" id="hero-bar-fill" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <button class="hero-cta" onclick="openStage('UG')">
+            Explore UG Courses &amp; Semesters
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-label">UG Department Chuno</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-label">Semester &amp; Skills Dekho</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-label">PG → Ph.D. Roadmap</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <div class="section-title">8 Career Stages</div>
+            <div class="section-sub">Kisi bhi card par tap karke uska roadmap dekho</div>
+          </div>
+        </div>
+
+        <div class="stages-grid" id="home-stages-grid"></div>
+      </section>
+
+      <!-- MODE 2: ROADMAPS (ENHANCED WITH UG DEPARTMENT -> SEMESTER -> SKILLS -> PG -> PHD) -->
+      <section id="mode-roadmaps" class="mode">
+        <div class="pill-bar" id="stage-pills"></div>
+
+        <!-- UG DEPARTMENT & SEMESTER EXPLORER (Visible when UG stage is selected) -->
+        <div id="ug-explorer-panel" class="card" style="display: none;">
+          <div class="section-head" style="margin-bottom: 10px;">
+            <div>
+              <div class="section-title">Bachelor (UG) Department &amp; Semester Explorer</div>
+              <div class="section-sub">Apna Department chuno, fir Semester tap karke subjects, skills aur PG → Ph.D. guide dekho</div>
+            </div>
+          </div>
+
+          <div class="ug-selector-box">
+            <span class="ug-selector-label">1. Apna UG Department / Course Chuno</span>
+            <div class="pill-bar" id="ug-dept-pills" style="margin-bottom: 10px;"></div>
+            <span class="ug-selector-label">2. Semester Chuno (Sabhi Semesters Available)</span>
+            <div class="pill-bar" id="ug-sem-pills" style="margin-bottom: 0;"></div>
+          </div>
+
+          <div class="course-detail-grid">
+            <div class="info-mini-card">
+              <div class="info-mini-title">Course Overview &amp; Duration</div>
+              <div style="font-size: 0.96rem; font-weight: 800; color: var(--primary);" id="ug-course-fullname">BCA — Bachelor of Computer Applications</div>
+              <div class="section-sub" style="margin-top: 4px;" id="ug-course-about"></div>
+              <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px;">
+                <span class="badge badge-warn" id="ug-course-dur">3 Years / 6 Semesters</span>
+                <span class="badge badge-success" id="ug-course-elig">12th Pass (Any/Maths)</span>
+              </div>
+            </div>
+
+            <div class="info-mini-card">
+              <div class="info-mini-title">Sari Zaroori Skills (Core + Industry)</div>
+              <div class="skills-wrap" id="ug-skills-list"></div>
+            </div>
+          </div>
+
+          <!-- SELECTED SEMESTER SUBJECT CHECKLIST -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px; flex-wrap: wrap;">
+            <div>
+              <div class="section-title" id="ug-sem-heading">Semester 5 Subjects</div>
+              <div class="section-sub" id="ug-sem-sub">Tick karke apni tayyari track karo</div>
+            </div>
+            <span class="badge badge-primary" id="ug-sem-badge">0% Done</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="ug-sem-bar"></div>
+          </div>
+          <div class="timeline" id="ug-sem-subjects"></div>
+
+          <!-- UG TO PG TO PHD COMPLETE ROADMAP -->
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <div class="section-title">Is Course ke Baad: UG → PG → Ph.D. Roadmap</div>
+            <div class="section-sub">Kahan se aur kaise aage badhna hai (Top Colleges, Exams &amp; Institutions)</div>
+            <div class="ladder-wrap" id="ug-ladder-wrap"></div>
+          </div>
+        </div>
+
+        <!-- STANDARD STAGE CARD (For 10th, 12th, ITI, Polytechnic, PG, PhD, Govt) -->
+        <div class="card" id="standard-stage-card">
+          <div class="section-head" style="margin-bottom: 6px;">
+            <div>
+              <div class="section-title" id="rm-title">10th Standard</div>
+              <div class="section-sub" id="rm-desc">Matric Base — Step-by-step interactive checklist</div>
+            </div>
+            <span class="badge badge-primary" id="rm-pct-badge">0% Done</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="rm-progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="timeline" id="rm-checklist"></div>
+        </div>
+
+        <div class="salary-card">
+          <div>
+            <div class="section-sub" style="font-weight: 700; text-transform: uppercase; font-size: 0.7rem;">Eligible Jobs &amp; Careers</div>
+            <div style="font-weight: 700; font-size: 0.94rem; margin-top: 2px;" id="rm-jobs">Software Developer, Web Engineer, Analyst</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="section-sub" style="font-size: 0.72rem;">Avg. Starting Salary</div>
+            <div class="salary-val" id="rm-salary">₹3.2 – 6.5 LPA</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 3: STUDENT DATA -->
+      <section id="mode-student" class="mode">
+        <div class="id-card">
+          <div class="id-top">
+            <div class="id-avatar" id="id-avatar">AP</div>
+            <div>
+              <div style="font-size: 1.2rem; font-weight: 800;" id="id-name">Aarvee Parjapati</div>
+              <div style="font-size: 0.84rem; opacity: 0.88;">BCA 5th Semester • Batch 2024–2027</div>
+            </div>
+          </div>
+          <div class="id-grid">
+            <div><div class="id-label">University Roll No.</div><div class="id-val">247422010006</div></div>
+            <div><div class="id-label">College</div><div class="id-val">Shri Ram College, Muzaffarnagar</div></div>
+            <div><div class="id-label">University</div><div class="id-val">Maa Shakumbhari University, Saharanpur</div></div>
+            <div><div class="id-label">Project Guide</div><div class="id-val">Mr. Sanjay Kant Tyagi</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">Subject Progress Report</div>
+              <div class="section-sub">BCA 5th Semester Lab &amp; Project Status</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>Subject</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>BCA-501</strong></td><td>Data Structures</td><td><span class="badge badge-success">Completed</span></td></tr>
+                <tr><td><strong>BCA-502</strong></td><td>Java &amp; JDBC</td><td><span class="badge badge-success">Completed</span></td></tr>
+                <tr><td><strong>BCA-503</strong></td><td>MySQL DBMS</td><td><span class="badge badge-success">Completed</span></td></tr>
+                <tr><td><strong>BCA-504</strong></td><td>SparkPath Project</td><td><span class="badge badge-primary">In Progress</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 4: MOCHI AI -->
+      <section id="mode-chat" class="mode">
+        <div class="card chat-card">
+          <div class="chat-header">
+            <div class="mochi-avatar">M<span class="online-dot"></span></div>
+            <div>
+              <div style="font-weight: 800; font-size: 0.98rem;">Mochi AI</div>
+              <div style="font-size: 0.74rem; color: var(--success); font-weight: 600;">Online • Instant Career Helper</div>
+            </div>
+          </div>
+          <div class="chat-body" id="chat-body">
+            <div class="bubble bot">
+              Namaste Aarvee! 👋 Main <strong>Mochi AI</strong> hoon. Apne career, UG Departments (BCA, B.Tech, B.Sc, B.Com, BA, BBA), PG/MCA, Ph.D., salary ya Govt Jobs ke baare mein kuch bhi poochho!
+            </div>
+          </div>
+          <div class="quick-chips">
+            <button class="chip-btn" onclick="quickAsk('BCA ke baad kya?')">BCA ke baad kya?</button>
+            <button class="chip-btn" onclick="quickAsk('B.Tech ke baad M.Tech aur PhD?')">B.Tech → PhD?</button>
+            <button class="chip-btn" onclick="quickAsk('B.Com aur MBA kahan se karein?')">B.Com → MBA?</button>
+            <button class="chip-btn" onclick="quickAsk('PhD kahan se karein?')">PhD kahan se?</button>
+            <button class="chip-btn" onclick="quickAsk('Starting salary kitni?')">Salary kitni?</button>
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input" class="input" placeholder="Apna sawaal yahan likho..." onkeypress="if(event.key==='Enter') sendChat()" />
+            <button class="btn" onclick="sendChat()" aria-label="Send">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 5: ACCOUNT -->
+      <section id="mode-account" class="mode">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">Apna Goal &amp; Profile</div>
+              <div class="section-sub">Target career aur email yahan se update karein</div>
+            </div>
+          </div>
+          <div class="form-group"><label for="acc-name">Student Name</label><input id="acc-name" class="input" type="text" value="Aarvee Parjapati" readonly /></div>
+          <div class="form-group">
+            <label for="acc-stage">Current Stage</label>
+            <select id="acc-stage" class="input">
+              <option value="10th">10th Standard</option>
+              <option value="12th">12th Standard</option>
+              <option value="ITI">ITI Trades</option>
+              <option value="Polytechnic">Polytechnic Diploma</option>
+              <option value="UG" selected>UG / BCA (5th Sem)</option>
+              <option value="PG">PG / MCA</option>
+              <option value="PhD">Ph.D. Research</option>
+              <option value="Govt">Govt Jobs</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="acc-goal">Target Career</label><input id="acc-goal" class="input" type="text" value="Full Stack Java Developer" /></div>
+          <div class="form-group"><label for="acc-email">Email Address</label><input id="acc-email" class="input" type="email" value="aarvee.parjapati@src.ac.in" /></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn" style="flex: 1;" onclick="saveAccount()">Save Changes</button>
+            <button class="btn btn-danger" onclick="handleLogout()">Logout</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 6: SETTINGS -->
+      <section id="mode-settings" class="mode">
+        <div class="card">
+          <div class="section-title" style="margin-bottom: 4px;">App Settings</div>
+          <div class="section-sub" style="margin-bottom: 10px;">Display aur data controls</div>
+          <div class="setting-row">
+            <div><div style="font-weight: 700; font-size: 0.94rem;">Dark / High-Contrast Mode</div><div class="section-sub">Raat mein ya high readability ke liye</div></div>
+            <label class="switch"><input type="checkbox" id="dark-switch" onchange="toggleTheme()" /><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div><div style="font-weight: 700; font-size: 0.94rem;">Reset Progress Data</div><div class="section-sub">Sabhi saved checkboxes default (BCA Sem 5: 75%) par reset karega</div></div>
+            <button class="btn btn-danger" onclick="openResetModal()">Reset</button>
+          </div>
+          <div class="setting-row">
+            <div><div style="font-weight: 700; font-size: 0.94rem;">Account Logout</div><div class="section-sub">Wapas login screen par jayein</div></div>
+            <button class="btn btn-soft" onclick="handleLogout()">Logout</button>
+          </div>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-weight: 800;">SparkPath v3.0</div>
+          <div class="section-sub">BCA 5th Semester Project • Shri Ram College, Muzaffarnagar</div>
+          <div class="section-sub" style="margin-top: 4px;">Guide: Mr. Sanjay Kant Tyagi</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="b-nav-btn active" data-mode="home" onclick="switchMode('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home
+      </button>
+      <button class="b-nav-btn" data-mode="roadmaps" onclick="switchMode('roadmaps')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Roadmaps
+      </button>
+      <button class="b-nav-btn" data-mode="student" onclick="switchMode('student')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>Data
+      </button>
+      <button class="b-nav-btn" data-mode="chat" onclick="switchMode('chat')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Mochi AI
+      </button>
+      <button class="b-nav-btn" data-mode="account" onclick="switchMode('account')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Account
+      </button>
+      <button class="b-nav-btn" data-mode="settings" onclick="switchMode('settings')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings
+      </button>
+    </nav>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div class="modal-overlay" id="reset-modal">
+    <div class="modal-card">
+      <div style="font-size: 1.12rem; font-weight: 800; margin-bottom: 6px;">Progress Reset Karein?</div>
+      <div class="section-sub">Aapke saare checked milestones clear ho jayenge aur default BCA Sem 5 (75%) progress restore hogi.</div>
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmReset()">Haan, Reset Karo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ---------- UG DEPARTMENTS -> ALL SEMESTERS -> ALL SKILLS -> PG -> PHD DATA ---------- */
+    const UG_DEPARTMENTS = {
+      BCA: {
+        short: 'BCA',
+        fullName: 'BCA — Bachelor of Computer Applications',
+        about: 'Computer Applications, Software Development, Web & App Engineering, Database aur Networking par focused degree.',
+        duration: '3 Years / 6 Semesters',
+        eligibility: '12th Pass (Any stream / Maths preferred)',
+        jobs: 'Software Developer, Web Developer, Java Developer, Database Admin, System Analyst',
+        salary: '₹3.2 – 7.5 LPA',
+        skills: [
+          'C & C++', 'Core Java & JDBC', 'Python', 'HTML / CSS / JS', 'PHP & Node.js',
+          'MySQL & SQL', 'Data Structures (DSA)', 'Computer Networks', 'Operating Systems',
+          'Software Engineering', 'Git & GitHub', 'Cloud Basics'
+        ],
+        semesters: [
+          { num: 1, title: 'Semester 1 — Foundations', subjects: ['Programming Principles & C Language', 'Mathematics-I', 'Computer Fundamentals & Office Tools', 'Business Communication', 'C Programming Lab'] },
+          { num: 2, title: 'Semester 2 — Logic & Hardware', subjects: ['C++ & Object-Oriented Programming', 'Mathematics-II', 'Digital Electronics & Logic Design', 'Financial Accounting', 'C++ OOP Lab'] },
+          { num: 3, title: 'Semester 3 — Core Systems', subjects: ['Data Structures & Algorithms', 'Database Management System (DBMS)', 'Operating Systems', 'Computer Architecture', 'SQL / DBMS Lab'] },
+          { num: 4, title: 'Semester 4 — Web & Design', subjects: ['Software Engineering', 'Web Designing (HTML, CSS, JS)', 'Optimization Techniques', 'Computer Graphics', 'Web Tech Lab'] },
+          { num: 5, title: 'Semester 5 — Advanced & Project', subjects: ['Java Programming & JDBC', 'Computer Networks (CN)', 'IT Trends & Technologies', 'Minor Project (SparkPath)'] },
+          { num: 6, title: 'Semester 6 — Deployment & Viva', subjects: ['Cloud Computing & Cyber Security', 'AI & Machine Learning Basics', 'E-Commerce & Digital Marketing', 'Major Project & Viva-Voce'] }
+        ],
+        roadmap: {
+          ugWhere: 'Shri Ram College / MSU Saharanpur, DU SOL, IGNOU, Amity, LPU, Christ University',
+          pg: 'MCA (2 yrs) ya MBA in IT / M.Sc CS — NIMCET (NITs), CUET-PG (DU, BHU, JNU), CAT ke through admission lo.',
+          pgWhere: 'NIT Trichy, NIT Surathkal, JNU, DU, BHU, VIT, IISER',
+          phd: 'Ph.D. in Computer Science / Applications (3–5 yrs) — UGC-NET/JRF ya GATE qualify karke research & professor line mein jao.',
+          phdWhere: 'IITs, IISc Bangalore, JNU, DU, Central Universities (MSU/CCSU)'
+        }
+      },
+      BTECH: {
+        short: 'B.Tech (CS/IT)',
+        fullName: 'B.Tech — Computer Science & Engineering',
+        about: 'In-depth Engineering degree in Software Systems, Algorithms, Hardware, AI/ML aur Distributed Computing.',
+        duration: '4 Years / 8 Semesters',
+        eligibility: '12th PCM (JEE Main / State CET)',
+        jobs: 'SDE, AI/ML Engineer, Cloud Architect, Cybersecurity Analyst, DevOps Engineer',
+        salary: '₹5.0 – 18+ LPA',
+        skills: [
+          'DSA & Competitive Coding', 'C++ / Java / Python', 'System Design', 'DBMS & SQL',
+          'Operating Systems', 'Computer Networks', 'Full-Stack Web', 'Docker & Kubernetes',
+          'AWS / Azure Cloud', 'Machine Learning', 'Cyber Security', 'Git & CI/CD'
+        ],
+        semesters: [
+          { num: 1, title: 'Semester 1 — Engg Basics', subjects: ['Engineering Mathematics-I', 'Engineering Physics', 'Basic Electrical Engg', 'Programming for Problem Solving (C)'] },
+          { num: 2, title: 'Semester 2 — Core Science', subjects: ['Engineering Mathematics-II', 'Engineering Chemistry', 'Engineering Graphics & CAD', 'Python / Data Workshop'] },
+          { num: 3, title: 'Semester 3 — CS Core 1', subjects: ['Data Structures & Algorithms', 'Discrete Mathematics', 'Digital Logic Design', 'Computer Organization & Arch.'] },
+          { num: 4, title: 'Semester 4 — CS Core 2', subjects: ['Operating Systems', 'Database Management Systems', 'Theory of Computation', 'Object-Oriented Programming (Java)'] },
+          { num: 5, title: 'Semester 5 — Systems & Web', subjects: ['Computer Networks', 'Compiler Design', 'Design & Analysis of Algorithms', 'Web Technology & Mini Project'] },
+          { num: 6, title: 'Semester 6 — Software & AI', subjects: ['Software Engineering', 'Artificial Intelligence', 'Cyber Security & Cryptography', 'Cloud Computing Basics'] },
+          { num: 7, title: 'Semester 7 — Specialization', subjects: ['Machine Learning & Deep Learning', 'Distributed Systems', 'Elective (IoT / Blockchain)', 'Major Project Phase-I'] },
+          { num: 8, title: 'Semester 8 — Industry Ready', subjects: ['Industrial Internship / Training', 'Major Project Phase-II & Viva', 'Professional Ethics & IPR', 'Open Elective'] }
+        ],
+        roadmap: {
+          ugWhere: 'IITs, NITs, IIITs, DTU, NSUT, AKTU Colleges (JEE Main / Advance)',
+          pg: 'M.Tech / MS (2 yrs) GATE ke through, ya MBA (CAT) Product/Tech Management ke liye.',
+          pgWhere: 'IIT Bombay/Delhi/Madras, IISc Bangalore, NITs, IIMs',
+          phd: 'Ph.D. in CSE / AI / Robotics — Direct Ph.D. after B.Tech bhi possible hai IITs/IISc mein GATE score se.',
+          phdWhere: 'IISc Bangalore, IITs, IIIT Hyderabad, Foreign Universities (MIT/Stanford via GRE)'
+        }
+      },
+      BSC: {
+        short: 'B.Sc (CS/IT/Sci)',
+        fullName: 'B.Sc — Science / Computer Science',
+        about: 'Theoretical aur practical science degree (Maths, Physics, Chemistry, CS/IT, Biotechnology) research aur teaching ke liye best.',
+        duration: '3 Years / 6 Semesters',
+        eligibility: '12th Science (PCM / PCB)',
+        jobs: 'Research Assistant, Lab Analyst, Data Analyst, IT Support, Educator',
+        salary: '₹2.8 – 5.5 LPA',
+        skills: [
+          'Analytical Thinking', 'Statistics & Probability', 'Python / R Programming',
+          'SQL & Data Analysis', 'Lab Techniques', 'Scientific Writing', 'Excel & Power BI', 'Problem Solving'
+        ],
+        semesters: [
+          { num: 1, title: 'Semester 1 — Fundamentals', subjects: ['Core Subject-I (Physics/CS/Chem)', 'Mathematics / Statistics-I', 'Environmental Science', 'Practical Lab-I'] },
+          { num: 2, title: 'Semester 2 — Foundation II', subjects: ['Core Subject-II', 'Mathematics / Calculus-II', 'Communication Skills', 'Practical Lab-II'] },
+          { num: 3, title: 'Semester 3 — Applied Concepts', subjects: ['Core Subject-III (Data/Optics/Organic)', 'Programming / Instrumentation', 'Skill Enhancement Course', 'Practical Lab-III'] },
+          { num: 4, title: 'Semester 4 — Intermediate', subjects: ['Core Subject-IV (DBMS/Quantum)', 'Numerical Methods', 'Elective Subject', 'Practical Lab-IV'] },
+          { num: 5, title: 'Semester 5 — Research Prep', subjects: ['Specialized Core-I', 'Data Analytics / Bio-Informatics', 'Mini Research Project', 'Practical Lab-V'] },
+          { num: 6, title: 'Semester 6 — Final Project', subjects: ['Specialized Core-II', 'Computational Techniques', 'Dissertation / Project Report', 'Final Practical & Viva'] }
+        ],
+        roadmap: {
+          ugWhere: 'MSU Saharanpur, DU (Hindu/St. Stephen’s), BHU, Aligarh Muslim University, IISERs',
+          pg: 'M.Sc (2 yrs) IIT-JAM / CUET-PG ke through, ya MCA (agar CS field mein jaana hai).',
+          pgWhere: 'IITs (via JAM), IISc, DU, BHU, JNU, NISER',
+          phd: 'Ph.D. in Science — CSIR-NET / JRF ya GATE clear karke stipend (₹37,000+/month) ke saath research.',
+          phdWhere: 'IISc, TIFR, CSIR Labs, IITs, IISERs'
+        }
+      },
+      BCOM: {
+        short: 'B.Com',
+        fullName: 'B.Com — Bachelor of Commerce',
+        about: 'Accounting, Finance, Taxation, GST, Auditing aur Banking careers ke liye foundation degree.',
+        duration: '3 Years / 6 Semesters',
+        eligibility: '12th Pass (Commerce / Any Stream)',
+        jobs: 'Accountant, Tax Consultant, Auditor, Financial Analyst, Banking Officer',
+        salary: '₹2.5 – 6.0 LPA',
+        skills: [
+          'Tally Prime & GST', 'Advanced Excel', 'Financial Accounting', 'Income Tax & Auditing',
+          'Corporate Law', 'Financial Modeling', 'SAP / ERP Basics', 'Business Communication'
+        ],
+        semesters: [
+          { num: 1, title: 'Semester 1 — Accounting Base', subjects: ['Financial Accounting', 'Business Organization', 'Business Communication', 'Micro Economics'] },
+          { num: 2, title: 'Semester 2 — Law & Stats', subjects: ['Business Law', 'Business Statistics', 'Macro Economics', 'Tally / Office Automation'] },
+          { num: 3, title: 'Semester 3 — Cost & Company', subjects: ['Cost Accounting', 'Company Law', 'Income Tax Law & Practice', 'E-Commerce'] },
+          { num: 4, title: 'Semester 4 — Corporate & GST', subjects: ['Corporate Accounting', 'Goods & Services Tax (GST)', 'Auditing Fundamentals', 'Banking & Insurance'] },
+          { num: 5, title: 'Semester 5 — Finance Core', subjects: ['Financial Management', 'Management Accounting', 'Entrepreneurship', 'Minor Project Report'] },
+          { num: 6, title: 'Semester 6 — Markets & Viva', subjects: ['Investment & Stock Markets', 'International Business', 'Business Ethics', 'Major Project & Viva'] }
+        ],
+        roadmap: {
+          ugWhere: 'SRCC (DU), Hansraj, BHU, Shri Ram College, Symbiosis, Christ University',
+          pg: 'M.Com (2 yrs), MBA Finance (CAT/XAT), ya professional courses: CA, CS, CMA, CFA.',
+          pgWhere: 'IIMs, FMS Delhi, ICAI (CA), ICSI (CS), DU, BHU',
+          phd: 'Ph.D. in Commerce / Finance — UGC-NET/JRF ke through Assistant Professor & Policy Research.',
+          phdWhere: 'IIMs (FPM), DU (Delhi School of Economics), BHU, Central Universities'
+        }
+      },
+      BBA: {
+        short: 'BBA',
+        fullName: 'BBA — Bachelor of Business Administration',
+        about: 'Management, Marketing, HR, Operations aur Entrepreneurship skills develop karne wali professional degree.',
+        duration: '3 Years / 6 Semesters',
+        eligibility: '12th Pass (Any Stream)',
+        jobs: 'Business Analyst, Marketing Executive, HR Executive, Sales Manager, Operations Lead',
+        salary: '₹3.0 – 6.5 LPA',
+        skills: [
+          'Leadership & Team Mgmt', 'Digital Marketing & SEO', 'MS Excel & PowerPoint',
+          'Sales & Negotiation', 'Data Analytics', 'HR Operations', 'Project Management', 'Public Speaking'
+        ],
+        semesters: [
+          { num: 1, title: 'Semester 1 — Mgmt Intro', subjects: ['Principles of Management', 'Business Economics', 'Business Accounting', 'Business Communication'] },
+          { num: 2, title: 'Semester 2 — Behavior & Law', subjects: ['Organizational Behavior', 'Business Mathematics', 'Business Law', 'Computer Applications'] },
+          { num: 3, title: 'Semester 3 — Marketing & HR', subjects: ['Marketing Management', 'Human Resource Management', 'Cost & Management Accounting', 'Business Ethics'] },
+          { num: 4, title: 'Semester 4 — Finance & Ops', subjects: ['Financial Management', 'Production & Operations Mgmt', 'Research Methodology', 'Consumer Behavior'] },
+          { num: 5, title: 'Semester 5 — Strategy & Digital', subjects: ['Digital Marketing', 'Strategic Management', 'Entrepreneurship Development', 'Summer Internship Project'] },
+          { num: 6, title: 'Semester 6 — Global Business', subjects: ['International Business', 'Project Management', 'E-Business & CRM', 'Final Dissertation & Viva'] }
+        ],
+        roadmap: {
+          ugWhere: 'IIM Indore/Rohtak (IPM), Shaheed Sukhdev (DU), Symbiosis, Christ, NMIMS, SRC',
+          pg: 'MBA / PGDM (2 yrs) — CAT, XAT, SNAP, NMAT, CMAT dekar top B-schools mein admission lo.',
+          pgWhere: 'IIM Ahmedabad/Bangalore/Calcutta, XLRI, FMS Delhi, SPJIMR, MDI',
+          phd: 'Ph.D. / FPM in Management — Corporate strategy research aur B-School Professor career.',
+          phdWhere: 'IIMs, IIT Management Depts (SJMSOM/DMS), XLRI, ISB'
+        }
+      },
+      BA: {
+        short: 'BA',
+        fullName: 'BA — Bachelor of Arts',
+        about: 'Humanities, Social Sciences, Political Science, History, Economics, Psychology & Languages — UPSC aur Teaching ke liye top choice.',
+        duration: '3 Years / 6 Semesters',
+        eligibility: '12th Pass (Any Stream)',
+        jobs: 'Civil Services (IAS/IPS), Journalist, Content Writer, Policy Analyst, Psychologist, Teacher',
+        salary: '₹2.5 – 6.0 LPA (Govt/IAS higher)',
+        skills: [
+          'Critical Thinking & Research', 'Content & Academic Writing', 'Public Speaking',
+          'Current Affairs & Polity', 'Communication Skills', 'Digital Media / Journalism', 'Data Interpretation', 'Languages'
+        ],
+        semesters: [
+          { num: 1, title: 'Semester 1 — Humanities Base', subjects: ['Major Subject-I (Pol. Sci/History/Eco)', 'Major Subject-II', 'English / Hindi Literature', 'Environmental Studies'] },
+          { num: 2, title: 'Semester 2 — Social Context', subjects: ['Major Subject-I (Part 2)', 'Major Subject-II (Part 2)', 'Communication Skills', 'Minor Elective'] },
+          { num: 3, title: 'Semester 3 — Analytical Study', subjects: ['Core Paper-III', 'Indian Polity & Constitution', 'Skill Enhancement (Media/Writing)', 'Digital Literacy'] },
+          { num: 4, title: 'Semester 4 — Modern Trends', subjects: ['Core Paper-IV', 'Modern History / Sociology', 'Research Basics', 'Elective Paper'] },
+          { num: 5, title: 'Semester 5 — Specialization', subjects: ['Specialization Paper-I', 'Public Administration / Economics', 'Field Survey / Mini Project', 'Seminar Presentation'] },
+          { num: 6, title: 'Semester 6 — Research & Viva', subjects: ['Specialization Paper-II', 'Contemporary Issues', 'Dissertation / Thesis Draft', 'Final Viva-Voce'] }
+        ],
+        roadmap: {
+          ugWhere: 'DU (St. Stephen’s, Hindu, LSR), JNU, BHU, Jamia Millia Islamia, MSU Saharanpur',
+          pg: 'MA (2 yrs) CUET-PG se, ya LLB (3 yrs) law ke liye, ya B.Ed (2 yrs) teaching ke liye.',
+          pgWhere: 'JNU, DU, BHU, TISS Mumbai, NLUs (for Law)',
+          phd: 'Ph.D. in Humanities / Social Sciences — UGC-NET/JRF clear karke Professor aur Think-Tank Research.',
+          phdWhere: 'JNU, DU, Jadavpur University, BHU, TISS, Ashoka University'
+        }
+      }
+    };
+
+    const STAGES = [
+      {
+        key: '10th', label: '10th', name: '10th Standard', hint: 'Matric Base',
+        bg: '#e0f2fe', color: '#0369a1',
+        jobs: 'Foundation for 12th, ITI, or Polytechnic',
+        salary: 'Next Step Study',
+        items: [
+          { title: 'Maths & Algebra Basics', dur: '3 Months', tag: 'Core' },
+          { title: 'Science Fundamentals (Physics/Chem)', dur: '3 Months', tag: 'Core' },
+          { title: 'English Grammar & Writing', dur: '2 Months', tag: 'Skill' },
+          { title: 'Basic Computer Awareness', dur: '2 Months', tag: 'Tech' }
+        ]
+      },
+      {
+        key: '12th', label: '12th', name: '12th Standard', hint: 'PCM / Arts / Commerce',
+        bg: '#ede9fe', color: '#6d28d9',
+        jobs: 'JEE, CUET, NDA, BCA/B.Tech Entry',
+        salary: 'Entrance Ready',
+        items: [
+          { title: 'Choose Stream (PCM / Commerce / Arts)', dur: '1 Month', tag: 'Planning' },
+          { title: 'Board Exam Core Syllabus', dur: '8 Months', tag: 'Core' },
+          { title: 'Python / Computer Basics', dur: '3 Months', tag: 'Tech' },
+          { title: 'Entrance Prep (CUET / JEE)', dur: '4 Months', tag: 'Exam' }
+        ]
+      },
+      {
+        key: 'ITI', label: 'ITI', name: 'ITI Trades', hint: 'COPA & Trades',
+        bg: '#fef3c7', color: '#b45309',
+        jobs: 'Technician, Data Operator, PSU Apprentice',
+        salary: '₹1.8 – 3.5 LPA',
+        items: [
+          { title: 'Select Trade (COPA / Electrician / Fitter)', dur: '1 Month', tag: 'Trade' },
+          { title: 'OS Setup & MS Office Tools', dur: '4 Months', tag: 'Practical' },
+          { title: 'Workshop Safety & Hardware Lab', dur: '4 Months', tag: 'Lab' },
+          { title: 'Industrial Apprenticeship Training', dur: '6 Months', tag: 'Job Ready' }
+        ]
+      },
+      {
+        key: 'Polytechnic', label: 'Polytechnic', name: 'Polytechnic', hint: '3-Yr Diploma',
+        bg: '#dcfce7', color: '#15803d',
+        jobs: 'Junior Engineer (JE), Lateral B.Tech',
+        salary: '₹2.4 – 4.2 LPA',
+        items: [
+          { title: 'Applied Engineering Maths', dur: '6 Months', tag: 'Year 1' },
+          { title: 'C Programming & Digital Circuits', dur: '6 Months', tag: 'Year 1' },
+          { title: 'DBMS & Web Design Basics', dur: '6 Months', tag: 'Year 2' },
+          { title: 'Final Year Diploma Project', dur: '6 Months', tag: 'Year 3' }
+        ]
+      },
+      {
+        key: 'UG', label: 'UG / Bachelor', name: 'UG / Bachelor', hint: 'BCA, B.Tech, B.Sc, B.Com, BA',
+        bg: '#e0e7ff', color: '#4338ca',
+        jobs: 'Software Developer, Web Engineer, Analyst, Officer',
+        salary: '₹3.2 – 7.5 LPA',
+        items: []
+      },
+      {
+        key: 'PG', label: 'PG / Master', name: 'PG / Master', hint: 'MCA, M.Tech, MBA, M.Sc',
+        bg: '#fce7f3', color: '#be185d',
+        jobs: 'Tech Architect, Cloud Engineer, Manager, Consultant',
+        salary: '₹5.5 – 15 LPA',
+        items: [
+          { title: 'NIMCET / CUET-PG / GATE / CAT Prep', dur: '4 Months', tag: 'Entrance' },
+          { title: 'Core Specialization (AI / Cloud / Finance)', dur: '6 Months', tag: 'Advanced' },
+          { title: 'Industry Internship & Live Projects', dur: '6 Months', tag: 'Practical' },
+          { title: 'Dissertation & Campus Placement', dur: '6 Months', tag: 'Placement' }
+        ]
+      },
+      {
+        key: 'PhD', label: 'Ph.D.', name: 'Ph.D. Research', hint: 'NET, JRF & Thesis',
+        bg: '#f1f5f9', color: '#334155',
+        jobs: 'Assistant Professor, Senior Scientist, Policy Lead',
+        salary: '₹6.5 – 16 LPA',
+        items: [
+          { title: 'Clear UGC-NET / CSIR-NET / GATE Exam', dur: '6 Months', tag: 'Exam' },
+          { title: 'Literature Survey & Topic Final', dur: '6 Months', tag: 'Research' },
+          { title: 'Publish Journal Papers (Scopus / UGC)', dur: '12 Months', tag: 'Papers' },
+          { title: 'Thesis Writing & Viva Defense', dur: '12 Months', tag: 'Degree' }
+        ]
+      },
+      {
+        key: 'Govt', label: 'Govt Jobs', name: 'Govt Jobs', hint: 'UPSC / SSC / Bank',
+        bg: '#ffedd5', color: '#c2410c',
+        jobs: 'IAS/IPS, SSC Inspector, Bank PO, Railway',
+        salary: '₹5.0 – 14 LPA',
+        items: [
+          { title: 'Quantitative Aptitude & Maths', dur: '4 Months', tag: 'Tier 1' },
+          { title: 'Logical Reasoning Practice', dur: '3 Months', tag: 'Tier 1' },
+          { title: 'Indian Polity, History & GK', dur: '5 Months', tag: 'GS' },
+          { title: 'Daily Mock Tests & Interview', dur: '4 Months', tag: 'Final' }
+        ]
+      }
+    ];
+
+    let activeStage = 'UG';
+    let activeUGDept = 'BCA';
+    let activeUGSem = 5;
+    let toastTimer = null;
+
+    /* ---------- AUTHENTICATION ---------- */
+    function getUsers() {
+      try {
+        const raw = localStorage.getItem('sp_v3_users');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [{ name: 'Aarvee Parjapati', email: 'aarvee.parjapati@src.ac.in', stage: 'UG', pass: '1234' }];
+    }
+    function saveUsers(users) { try { localStorage.setItem('sp_v3_users', JSON.stringify(users)); } catch (e) {} }
+    function getCurrentUser() {
+      try { const raw = localStorage.getItem('sp_v3_session'); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+    function setCurrentUser(user) {
+      try { if (user) localStorage.setItem('sp_v3_session', JSON.stringify(user)); else localStorage.removeItem('sp_v3_session'); } catch (e) {}
+    }
+    function switchAuthTab(tab) {
+      document.getElementById('tab-btn-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-btn-signup').classList.toggle('active', tab === 'signup');
+      document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+      showAuthError('');
+    }
+    function showAuthError(msg) {
+      const el = document.getElementById('auth-error');
+      if (!msg) { el.classList.remove('show'); el.textContent = ''; }
+      else { el.textContent = msg; el.classList.add('show'); }
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      const found = getUsers().find(u => u.email.toLowerCase() === email && u.pass === pass);
+      if (!found) { showAuthError('Galat Email ya Password! Demo: aarvee.parjapati@src.ac.in / 1234'); return; }
+      setCurrentUser(found); applyUserToUI(found); unlockApp();
+      showToast('Welcome back, ' + found.name.split(' ')[0] + '! 👋');
+    }
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('su-name').value.trim();
+      const email = document.getElementById('su-email').value.trim().toLowerCase();
+      const stage = document.getElementById('su-stage').value;
+      const pass = document.getElementById('su-pass').value;
+      const users = getUsers();
+      if (users.some(u => u.email.toLowerCase() === email)) { showAuthError('Ye email pehle se registered hai. Login karein.'); return; }
+      const newUser = { name, email, stage, pass };
+      users.push(newUser); saveUsers(users); setCurrentUser(newUser); applyUserToUI(newUser); unlockApp();
+      showToast('Account ban gaya! Welcome ' + name.split(' ')[0] + '! 🎉');
+    }
+    function handleLogout() {
+      setCurrentUser(null);
+      document.getElementById('app-shell').classList.add('locked');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showAuthError(''); showToast('Logout ho gaya!');
+    }
+    function unlockApp() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('locked');
+    }
+    function applyUserToUI(user) {
+      if (!user) return;
+      const firstName = user.name.split(' ')[0];
+      const initials = user.name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('hdr-avatar').textContent = initials[0] || 'A';
+      document.getElementById('hdr-name').textContent = firstName + ' (' + user.stage + ')';
+      document.getElementById('hero-greeting').textContent = 'Namaste ' + firstName + '! 👋';
+      document.getElementById('id-avatar').textContent = initials || 'AP';
+      document.getElementById('id-name').textContent = user.name;
+      document.getElementById('acc-name').value = user.name;
+      document.getElementById('acc-email').value = user.email;
+      document.getElementById('acc-stage').value = user.stage || 'UG';
+    }
+
+    /* ---------- PROGRESS STORAGE ---------- */
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+    function getProgress(key) {
+      try { const raw = localStorage.getItem('sp_v3_' + key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+    function saveProgress(key, arr) {
+      try { localStorage.setItem('sp_v3_' + key, JSON.stringify(arr)); } catch (e) {}
+    }
+    function seedDefaults() {
+      if (!getProgress('UG_BCA_S5')) {
+        saveProgress('UG_BCA_S5', [true, true, true, false]);
+      }
+    }
+
+    /* ---------- NAVIGATION ---------- */
+    function switchMode(mode) {
+      document.querySelectorAll('.mode').forEach(el => el.classList.remove('active'));
+      document.getElementById('mode-' + mode).classList.add('active');
+      document.querySelectorAll('.d-nav-btn, .b-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openStage(stageKey) {
+      activeStage = stageKey;
+      renderRoadmap();
+      switchMode('roadmaps');
+    }
+
+    /* ---------- HOME RENDER ---------- */
+    function renderHomeStages() {
+      const grid = document.getElementById('home-stages-grid');
+      grid.innerHTML = STAGES.map(s => `
+        <div class="stage-card" onclick="openStage('${s.key}')">
+          <div class="stage-icon" style="background:${s.bg}; color:${s.color};">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stage-name">${s.name}</div>
+            <div class="stage-hint">${s.hint}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ---------- ROADMAP & UG EXPLORER RENDER ---------- */
+    function renderPills() {
+      document.getElementById('stage-pills').innerHTML = STAGES.map(s => `
+        <button class="stage-pill ${s.key === activeStage ? 'active' : ''}" onclick="openStage('${s.key}')">${s.label}</button>
+      `).join('');
+    }
+
+    function selectUGDept(deptKey) {
+      activeUGDept = deptKey;
+      activeUGSem = 1;
+      renderUGExplorer();
+    }
+
+    function selectUGSem(semNum) {
+      activeUGSem = semNum;
+      renderUGExplorer();
+    }
+
+    function renderUGExplorer() {
+      const dept = UG_DEPARTMENTS[activeUGDept] || UG_DEPARTMENTS.BCA;
+
+      // Department Pills
+      document.getElementById('ug-dept-pills').innerHTML = Object.keys(UG_DEPARTMENTS).map(k => `
+        <button class="stage-pill ${k === activeUGDept ? 'active' : ''}" onclick="selectUGDept('${k}')">${UG_DEPARTMENTS[k].short}</button>
+      `).join('');
+
+      // Semester Pills
+      document.getElementById('ug-sem-pills').innerHTML = dept.semesters.map(sm => `
+        <button class="sem-pill ${sm.num === activeUGSem ? 'active' : ''}" onclick="selectUGSem(${sm.num})">Sem ${sm.num}</button>
+      `).join('');
+
+      // Overview & Skills
+      document.getElementById('ug-course-fullname').textContent = dept.fullName;
+      document.getElementById('ug-course-about').textContent = dept.about;
+      document.getElementById('ug-course-dur').textContent = dept.duration;
+      document.getElementById('ug-course-elig').textContent = dept.eligibility;
+      document.getElementById('ug-skills-list').innerHTML = dept.skills.map(sk => `<span class="skill-chip">${sk}</span>`).join('');
+
+      // Salary card update
+      document.getElementById('rm-jobs').textContent = dept.jobs;
+      document.getElementById('rm-salary').textContent = dept.salary;
+
+      // Active Semester Checklist
+      const semObj = dept.semesters.find(s => s.num === activeUGSem) || dept.semesters[0];
+      document.getElementById('ug-sem-heading').textContent = semObj.title;
+      document.getElementById('ug-sem-sub').textContent = dept.short + ' — Semester ' + semObj.num + ' subjects tick karke track karo';
+
+      const storeKey = `UG_${activeUGDept}_S${semObj.num}`;
+      let state = getProgress(storeKey) || semObj.subjects.map(() => false);
+
+      document.getElementById('ug-sem-subjects').innerHTML = semObj.subjects.map((subj, idx) => `
+        <label class="milestone-row ${state[idx] ? 'done' : ''}">
+          <input type="checkbox" ${state[idx] ? 'checked' : ''} onchange="toggleUGItem('${storeKey}', ${idx}, this.checked)" />
+          <div class="milestone-content">
+            <div class="milestone-title">${subj}</div>
+            <div class="milestone-meta">
+              <span class="badge badge-warn">Sem ${semObj.num}</span>
+              <span class="badge badge-primary">${dept.short}</span>
+            </div>
+          </div>
+        </label>
+      `).join('');
+
+      const done = state.filter(Boolean).length;
+      const pct = Math.round((done / state.length) * 100);
+      document.getElementById('ug-sem-badge').textContent = pct + '% Done';
+      document.getElementById('ug-sem-bar').style.width = pct + '%';
+
+      if (activeUGDept === 'BCA' && semObj.num === 5) {
+        document.getElementById('hero-pct').textContent = pct + '% Ready';
+        document.getElementById('hero-bar-fill').style.width = pct + '%';
+      }
+
+      // UG -> PG -> PhD Complete Roadmap
+      document.getElementById('ug-ladder-wrap').innerHTML = `
+        <div class="ladder-step">
+          <div class="ladder-step-head">1. UG (${dept.short}) — Kahan se karein?</div>
+          <div class="ladder-step-body">${dept.duration} • ${dept.eligibility}</div>
+          <div class="ladder-where">📍 ${dept.roadmap.ugWhere}</div>
+        </div>
+        <div class="ladder-step pg">
+          <div class="ladder-step-head">2. PG (Post Graduation)</div>
+          <div class="ladder-step-body">${dept.roadmap.pg}</div>
+          <div class="ladder-where">📍 ${dept.roadmap.pgWhere}</div>
+        </div>
+        <div class="ladder-step phd">
+          <div class="ladder-step-head">3. Ph.D. (Research &amp; Teaching)</div>
+          <div class="ladder-step-body">${dept.roadmap.phd}</div>
+          <div class="ladder-where">📍 ${dept.roadmap.phdWhere}</div>
+        </div>
+      `;
+    }
+
+    function toggleUGItem(storeKey, idx, checked) {
+      const dept = UG_DEPARTMENTS[activeUGDept];
+      const semObj = dept.semesters.find(s => s.num === activeUGSem);
+      let state = getProgress(storeKey) || semObj.subjects.map(() => false);
+      state[idx] = checked;
+      saveProgress(storeKey, state);
+      renderUGExplorer();
+    }
+
+    function renderRoadmap() {
+      renderPills();
+      const ugPanel = document.getElementById('ug-explorer-panel');
+      const stdCard = document.getElementById('standard-stage-card');
+
+      if (activeStage === 'UG') {
+        ugPanel.style.display = 'block';
+        stdCard.style.display = 'none';
+        renderUGExplorer();
+        return;
+      }
+
+      ugPanel.style.display = 'none';
+      stdCard.style.display = 'block';
+
+      const s = STAGES.find(item => item.key === activeStage) || STAGES[0];
+      document.getElementById('rm-title').textContent = s.name;
+      document.getElementById('rm-desc').textContent = s.hint + ' — Step-by-step interactive checklist';
+      document.getElementById('rm-jobs').textContent = s.jobs;
+      document.getElementById('rm-salary').textContent = s.salary;
+
+      let state = getProgress(s.key) || s.items.map(() => false);
+      document.getElementById('rm-checklist').innerHTML = s.items.map((item, idx) => `
+        <label class="milestone-row ${state[idx] ? 'done' : ''}">
+          <input type="checkbox" ${state[idx] ? 'checked' : ''} onchange="toggleItem('${s.key}', ${idx}, this.checked)" />
+          <div class="milestone-content">
+            <div class="milestone-title">${item.title}</div>
+            <div class="milestone-meta">
+              <span class="badge badge-warn">${item.dur}</span>
+              <span class="badge badge-primary">${item.tag}</span>
+            </div>
+          </div>
+        </label>
+      `).join('');
+
+      const done = state.filter(Boolean).length;
+      const pct = Math.round((done / state.length) * 100);
+      document.getElementById('rm-pct-badge').textContent = pct + '% Done';
+      document.getElementById('rm-progress-fill').style.width = pct + '%';
+    }
+
+    function toggleItem(stageKey, idx, checked) {
+      const s = STAGES.find(item => item.key === stageKey);
+      let state = getProgress(stageKey) || s.items.map(() => false);
+      state[idx] = checked;
+      saveProgress(stageKey, state);
+      renderRoadmap();
+    }
+
+    /* ---------- MOCHI AI CHAT ---------- */
+    function quickAsk(text) { document.getElementById('chat-input').value = text; sendChat(); }
+    function sendChat() {
+      const inp = document.getElementById('chat-input');
+      const raw = inp.value.trim();
+      if (!raw) return;
+      addBubble(raw, 'user'); inp.value = '';
+      const q = raw.toLowerCase();
+      let reply = 'Main aapko BCA, B.Tech, B.Sc, B.Com, BBA, BA, unke sabhi semesters, skills, aur PG se Ph.D. tak ke roadmap mein help kar sakti hoon! Roadmaps tab mein UG Department select karke dekho 😊';
+      if (q.includes('bca')) reply = 'BCA ke baad MCA (NIMCET se NITs, CUET-PG se JNU/DU/BHU) ya MBA best hai. Ph.D. ke liye UGC-NET/JRF clear karke IITs, IISc ya Central Universities se research kar sakte ho!';
+      else if (q.includes('b.tech') || q.includes('btech')) reply = 'B.Tech ke baad GATE dekar IITs/IISc/NITs se M.Tech karo ya direct Ph.D. ke liye apply karo. Tech jobs mein starting ₹5–18+ LPA tak ja sakti hai!';
+      else if (q.includes('b.com') || q.includes('mba')) reply = 'B.Com ke baad M.Com, CA/CS/CMA, ya CAT dekar IIMs/FMS se MBA Finance best options hain!';
+      else if (q.includes('phd')) reply = 'Ph.D. ke liye PG ke baad UGC-NET/JRF ya CSIR-NET/GATE clear karo. Top jagah: IITs, IISc Bangalore, JNU, DU, BHU, TISS aur Central Universities!';
+      else if (q.includes('salary')) reply = 'UG ke baad avg. package BCA: ₹3.2–7.5 LPA, B.Tech: ₹5–18 LPA, B.Sc/B.Com/BA: ₹2.5–6 LPA hota hai. Skills strong rakhoge toh aur zyada milega!';
+      setTimeout(() => addBubble(reply, 'bot'), 220);
+    }
+    function addBubble(text, who) {
+      const body = document.getElementById('chat-body');
+      const div = document.createElement('div');
+      div.className = 'bubble ' + who; div.textContent = text;
+      body.appendChild(div); body.scrollTop = body.scrollHeight;
+    }
+
+    /* ---------- ACCOUNT, THEME & RESET ---------- */
+    function saveAccount() {
+      const stage = document.getElementById('acc-stage').value;
+      const goal = document.getElementById('acc-goal').value.trim();
+      const email = document.getElementById('acc-email').value.trim();
+      try { localStorage.setItem('sp_v3_account', JSON.stringify({ stage, goal, email })); } catch (e) {}
+      showToast('Profile saved successfully! ✅');
+    }
+    function loadAccount() {
+      try {
+        const raw = localStorage.getItem('sp_v3_account');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.stage) document.getElementById('acc-stage').value = data.stage;
+        if (data.goal) document.getElementById('acc-goal').value = data.goal;
+        if (data.email) document.getElementById('acc-email').value = data.email;
+      } catch (e) {}
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.getElementById('dark-switch').checked = (next === 'dark');
+      try { localStorage.setItem('sp_v3_theme', next); } catch (e) {}
+      showToast(next === 'dark' ? 'Dark Mode On 🌙' : 'Light Mode On ☀️');
+    }
+    function openResetModal() { document.getElementById('reset-modal').classList.add('open'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+    function confirmReset() {
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('sp_v3_') && !k.includes('users') && !k.includes('session') && !k.includes('theme') && !k.includes('account')) {
+          localStorage.removeItem(k);
+        }
+      });
+      seedDefaults(); renderRoadmap(); closeResetModal();
+      showToast('Progress reset ho gaya! (BCA Sem 5: 75%)');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('sp_v3_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.getElementById('dark-switch').checked = true;
+        }
+      } catch (e) {}
+      seedDefaults();
+      loadAccount();
+      renderHomeStages();
+      renderRoadmap();
+      const sessionUser = getCurrentUser();
+      if (sessionUser) { applyUserToUI(sessionUser); unlockApp(); }
+    });
+  </script>
+</body>
+</html>
